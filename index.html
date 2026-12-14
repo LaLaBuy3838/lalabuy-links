@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LaLa Buy · Link Hub</title>
+<style>
+  :root{
+    --bg:#f6f1e7;
+    --card:#ffffff;
+    --ink:#17161a;
+    --muted:#7b7266;
+    --line:#e7dfd1;
+    --accent:#f5a623;
+    --accent-2:#ff7a1a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",Arial,sans-serif;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(246,241,231,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .head{max-width:560px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:10px}
+  .logo{
+    width:36px;height:36px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:15px;letter-spacing:.5px;
+  }
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-size:16px;letter-spacing:.3px}
+  .brand span{font-size:11px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+
+  .hero{padding:22px 0 6px}
+  .hero h1{margin:0 0 6px;font-size:22px;line-height:1.25;letter-spacing:-.2px}
+  .hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+
+  .panel{
+    margin-top:16px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:14px;
+  }
+  .panel .row{display:flex;gap:8px}
+  input{
+    flex:1;min-width:0;height:46px;border:1px solid var(--line);border-radius:12px;
+    padding:0 12px;font-size:14px;background:#fbf8f2;color:var(--ink);outline:none;
+  }
+  input:focus{border-color:var(--accent);background:#fff}
+  button.primary{
+    height:46px;padding:0 16px;border:0;border-radius:12px;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;font-weight:700;font-size:14px;white-space:nowrap;
+  }
+  .hint{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+  .idtag{
+    display:none;margin-top:12px;padding:10px 12px;border-radius:12px;
+    background:#fff7e8;border:1px solid #ffe0b0;font-size:13px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .idtag b{font-variant-numeric:tabular-nums}
+  .idtag .badge{background:#fff;border:1px solid #ffdca8;border-radius:8px;padding:2px 8px;font-size:12px;color:#b97900}
+
+  .list{margin-top:18px;display:grid;gap:10px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px;display:flex;align-items:center;gap:12px;
+  }
+  .dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+  .name{flex:1;min-width:0}
+  .name b{display:block;font-size:15px;letter-spacing:.2px}
+  .name em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .actions{display:flex;gap:8px;flex:0 0 auto}
+  .go{
+    display:inline-flex;align-items:center;justify-content:center;
+    height:38px;padding:0 14px;border-radius:10px;text-decoration:none;
+    background:#17161a;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;
+  }
+  .go:active{opacity:.85}
+  .cp{
+    height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);
+    background:#fff;color:var(--muted);font-size:12px;cursor:pointer;white-space:nowrap;
+  }
+
+  .empty{
+    margin-top:18px;text-align:center;color:var(--muted);font-size:13px;
+    border:1px dashed var(--line);border-radius:16px;padding:28px 18px;background:#fdfaf4;
+  }
+  .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+  footer{margin-top:26px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  footer a{color:#b97900;text-decoration:none;font-weight:600}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:#17161a;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;
+    opacity:0;pointer-events:none;transition:.25s;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head">
+    <div class="logo">LL</div>
+    <div class="brand">
+      <b>LaLa Buy</b>
+      <span>Multi-platform Link Hub</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Open the same item, anywhere.</h1>
+    <p>Pick your agent platform. Every button opens the same Weidian product on that platform — no login needed.</p>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <input id="q" placeholder="Paste a Weidian item link or ID" autocomplete="off">
+      <button class="primary" id="btnGo">Open</button>
+    </div>
+    <div class="hint">Example: weidian.com/item.html?itemID=7654321 &nbsp;·&nbsp; or just enter 76543210</div>
+    <div class="idtag" id="idtag">
+      <span>Item ID&nbsp;<b id="idval"></b></span>
+      <span class="badge">ready</span>
+    </div>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div class="empty" id="empty">
+    <b>Waiting for an item</b>
+    Open this page from your spreadsheet LINK, or paste a product link above.
+  </div>
+
+  <footer>
+    <span>Need help? DM us on WhatsApp</span><br>
+    <a href="https://wa.me/8615695976669" target="_blank" rel="noopener">+86 156 9597 6669</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Link copied</div>
+
+<script>
+/* ===== 平台配置（改这一处即可增删平台）===== */
+var PLATFORMS = [
+  { key:'hipobuy',   name:'Hipobuy',   note:'Best overall · fast QC',
+    color:'#ff5b3c',
+    build:function(id){ return 'https://hipobuy.com/product/2/' + id + '?inviteCode=UWG2PLSTA'; } },
+  { key:'oopbuy',    name:'Oopbuy',    note:'Cheap shipping line',
+    color:'#2f6bff',
+    build:function(id){ return 'https://oopbuy.com/product/weidian/' + id; } },
+  { key:'kakobuy',   name:'Kakobuy',   note:'Wide warehouse',
+    color:'#7a4bff',
+    build:function(id){ return 'https://item2.kakobuy.com/item/details?url=' + encodeURIComponent('https://weidian.com/item.html?itemID=' + id) + '&affcode=mw3838kk'; } },
+  { key:'litbuy',    name:'Litbuy',    note:'Fast response · good packing',
+    color:'#00a97a',
+    build:function(id){ return 'https://litbuy.com/product/weidian/' + id + '?linkSearch=true&inviteCode=D7LXYU27K'; } },
+  { key:'lovegobuy', name:'Lovegobuy', note:'Budget friendly',
+    color:'#ff3b7f',
+    build:function(id){ return 'https://www.lovegobuy.com/product?id=' + id + '&shop_type=weidian&invite_code=TU5G01'; } },
+  { key:'joyagoo',   name:'Joyagoo',   note:'New user coupon',
+    color:'#ff9a1f',
+    build:function(id){ return 'https://joyagoo.com/product?platform=WEIDIAN&id=' + id + '&ref=301169709'; } },
+  { key:'weidian',   name:'Weidian',   note:'Original seller page',
+    color:'#e23b3b',
+    build:function(id){ return 'https://weidian.com/item.html?itemID=' + id; } }
+];
+
+/* ===== 解析商品 ID：支持 ?id= / ?p= 参数，也支持整条微店链接 ===== */
+function parseId(raw){
+  if(!raw) return '';
+  var s = String(raw).trim();
+  var m = s.match(/itemID[=:]?(\d{6,})/i) || s.match(/[?&]id=(\d{6,})/i)
+       || s.match(/weidian\.com\/item\/(\d+)/i) || s.match(/(\d{8,})/);
+  return m ? m[1] : '';
+}
+
+var state = { id:'' };
+
+function render(){
+  var list = document.getElementById('list');
+  var empty = document.getElementById('empty');
+  var idtag = document.getElementById('idtag');
+  var idval = document.getElementById('idval');
+
+  if(!state.id){
+    list.innerHTML = '';
+    list.style.display = 'none';
+    empty.style.display = 'block';
+    idtag.style.display = 'none';
+    return;
+  }
+
+  empty.style.display = 'none';
+  idtag.style.display = 'flex';
+  idval.textContent = state.id;
+
+  var html = '';
+  for(var i=0;i<PLATFORMS.length;i++){
+    var p = PLATFORMS[i];
+    var url = p.build(state.id);
+    html += '<div class="card">'
+      +   '<span class="dot" style="background:' + p.color + '"></span>'
+      +   '<div class="name"><b>' + p.name + '</b><em>' + p.note + '</em></div>'
+      +   '<div class="actions">'
+      +     '<button class="cp" data-url="' + url.replace(/"/g,'&quot;') + '">Copy</button>'
+      +     '<a class="go" href="' + url.replace(/"/g,'&quot;') + '" target="_blank" rel="noopener">Open</a>'
+      +   '</div>'
+      + '</div>';
+  }
+  list.innerHTML = html;
+  list.style.display = 'grid';
+}
+
+function setFromText(text){
+  var id = parseId(text);
+  if(!id){ toast('No item ID found in that link'); return false; }
+  state.id = id;
+  render();
+  return true;
+}
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(function(){ t.classList.remove('on'); }, 1600);
+}
+
+/* 从网址参数进入（表格 LINK 会带 ?id=商品ID） */
+(function init(){
+  var qs = new URLSearchParams(location.search);
+  var fromParam = qs.get('id') || qs.get('p') || qs.get('itemID') || qs.get('url') || '';
+  var id = parseId(fromParam);
+  if(id){
+    state.id = id;
+    render();
+  } else {
+    render();
+  }
+})();
+
+document.getElementById('btnGo').onclick = function(){
+  setFromText(document.getElementById('q').value);
+};
+document.getElementById('q').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ setFromText(document.getElementById('q').value); }
+});
+
+document.getElementById('list').addEventListener('click', function(e){
+  var btn = e.target.closest('.cp');
+  if(!btn) return;
+  var url = btn.getAttribute('data-url');
+  var done = function(){ toast('Link copied'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(url, done); });
+  } else {
+    fallbackCopy(url, done);
+  }
+});
+
+function fallbackCopy(text, done){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(err){ toast('Copy failed'); }
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>

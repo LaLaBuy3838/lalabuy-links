@@ -153,7 +153,7 @@ var PLATFORMS = [
     build:function(id){ return 'https://hipobuy.com/product/2/' + id + '?inviteCode=UWG2PLSTA'; } },
   { key:'oopbuy',    name:'Oopbuy',    note:'Cheap shipping line',
     color:'#2f6bff',
-    build:function(id){ return 'https://oopbuy.com/product/weidian/' + id; } },
+    build:function(id){ return 'https://oopbuy.com/goods/details?id=' + id + '&channel=weidian&inviteCode=GBZPF2955'; } },
   { key:'kakobuy',   name:'Kakobuy',   note:'Wide warehouse',
     color:'#7a4bff',
     build:function(id){ return 'https://item2.kakobuy.com/item/details?url=' + encodeURIComponent('https://weidian.com/item.html?itemID=' + id) + '&affcode=mw3838kk'; } },
@@ -165,7 +165,7 @@ var PLATFORMS = [
     build:function(id){ return 'https://www.lovegobuy.com/product?id=' + id + '&shop_type=weidian&invite_code=TU5G01'; } },
   { key:'joyagoo',   name:'Joyagoo',   note:'New user coupon',
     color:'#ff9a1f',
-    build:function(id){ return 'https://joyagoo.com/product?platform=WEIDIAN&id=' + id + '&ref=301169709'; } },
+    build:function(id){ return 'https://joyagoo.com/product?platform=WEIDIAN&id=' + id + '&ref=301169709'; } }, { key:'zentbuy', name:'Zentbuy', note:'Alternative agent', color:'#0ea5e9', build:function(id){ return 'https://www.zentbuy.com/product/2/' + id + '?inviteCode=GBZPF2955'; } }, { key:'gtbuy', name:'GTBuy', note:'Alternative agent', color:'#16a34a', build:function(id){ return 'https://www.gtbuy.com/product/weidian/' + id + '?inviteCode=GBZPF2955'; } }, { key:'cssbuy', name:'CSSBuy', note:'Alternative agent', color:'#f97316', build:function(id){ return 'https://www.cssbuy.com/item-micro-' + id + '.html?promotionCode=GBZPF2955'; } }, { key:'usfans', name:'USFans', note:'Alternative agent', color:'#2563eb', build:function(id){ return 'https://usfans.com/product/3/' + id + '?ref=GBZPF2955'; } }, { key:'eastmallbuy', name:'EastMallBuy', note:'Alternative agent', color:'#9333ea', build:function(id){ return 'https://www.eastmallbuy.com/web/#/item/index?tp=micro&searchlang=en&inviter=GBZPF2955&tid=' + id; } }, { key:'lelebuy', name:'Lelebuy', note:'Alternative agent', color:'#db2777', build:function(id){ return 'https://www.lolobuy.com/productDetail/0?url=' + encodeURIComponent('https://weidian.com/item.html?itemID=' + id) + '&inviteCode=GBZPF2955'; } }, { key:'rizzitgo', name:'RizzitGO', note:'Alternative agent', color:'#0891b2', build:function(id){ return 'https://rizzitgo.com/detail-page/?goodsId=' + id + '&source=3&rno=GBZPF2955'; } }, { key:'sinabuy', name:'Sinabuy', note:'Alternative agent', color:'#65a30d', build:function(id){ return 'https://www.sinabuy.com/product/2/' + id + '?inviteCode=GBZPF2955'; } },
   { key:'weidian',   name:'Weidian',   note:'Original seller page',
     color:'#e23b3b',
     build:function(id){ return 'https://weidian.com/item.html?itemID=' + id; } }

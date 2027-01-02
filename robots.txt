@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lalabuy3838.github.io/lalabuy-links/sitemap.xml

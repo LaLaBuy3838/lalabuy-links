@@ -1,0 +1,28 @@
+name: seo-unpack
+on:
+  push:
+    paths:
+      - "seo-prototype-deploy.zip"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack SEO prototype to repo root
+        run: |
+          set -e
+          unzip -l seo-prototype-deploy.zip
+          unzip -o seo-prototype-deploy.zip
+          rm seo-prototype-deploy.zip
+          rm .github/workflows/seo-unpack.yml
+          echo "p files:"
+          find p -type f | wc -l
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy SEO prototype: p/ sitemap robots"
+          git push
